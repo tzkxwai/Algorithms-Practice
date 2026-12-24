@@ -2,13 +2,13 @@
 using namespace std;
 using ll = long long;
 
-void generate(int open, int close, string s) {
+void generateBrackets(int open, int close, string s) {
     if (!close) {
         cout << s << '\n';
         return;
     }
-    if (open) generate(open - 1, close, s + '(');
-    if (close > open) generate(open, close - 1, s + ')');
+    if (open) generateBrackets(open - 1, close, s + '(');
+    if (close > open) generateBrackets(open, close - 1, s + ')');
 }
 
 int main() {
@@ -16,6 +16,6 @@ int main() {
     cin.tie(nullptr);
     int n;
     cin >> n;
-    generate(n, n, "");
+    generateBrackets(n, n, "");
     return 0;
 }
